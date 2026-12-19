@@ -51,14 +51,14 @@ The central `JourneyWorkflow` orchestrates the journey assessment by coordinatin
 | Prediction | Python, probabilistic estimation |
 | Risk assessment | Monte Carlo simulation |
 | Station data | JSON-based providers |
-| Crowd reports | In-memory repository |
+| Crowd reports | In-memory repository (default) or AWS DynamoDB (`FogModeCrowdReports`) |
 | Testing | Python unittest |
 
 ### Current Architecture Status
 
-The current implementation runs locally. It uses bundled simulated timetables and station graphs, with in-memory crowd-report storage. Official railway live feeds and platform-level crowd feeds are not connected.
+The default local configuration uses bundled simulated timetables and station graphs with in-memory crowd-report storage. An optional AWS DynamoDB repository (`backend/providers/crowd_dynamodb.py`) persists crowd reports to `FogModeCrowdReports` when `FOG_MODE_STORAGE_BACKEND=dynamodb` is set. Official railway live feeds and platform-level crowd feeds are not connected.
 
-AWS integration is a separate development milestone and is not part of the currently deployed architecture.
+Lambda and API Gateway deployment remain separate from this storage milestone.
 
 ## Architecture Overview
 
@@ -69,7 +69,7 @@ AWS integration is a separate development milestone and is not part of the curre
   - `StationGraphProvider` / `JsonStationGraphProvider`: Station-specific layouts (`PLATFORM`, `FOOTBRIDGE`, `CONCOURSE`, `ENTRANCE`, `EXIT`, `LIFT`, `SUBWAY`) and explicit `UNKNOWN` lookup state for incomplete stations.
   - `TimetableProvider` / `JsonTimetableProvider`: Scheduled train records separated from live running status.
   - `LiveObservationProvider` / `UnavailableLiveObservationProvider` & `CallerSuppliedObservationProvider`: Returns `UNAVAILABLE` when no authorised live feed exists; accepts caller-supplied observations without scraping.
-  - `CrowdReportRepository` / `InMemoryCrowdReportRepository`: Encapsulated report storage with 45-minute TTL and 3-minute session throttling.
+  - `CrowdReportRepository` / `InMemoryCrowdReportRepository` & `DynamoDBCrowdReportRepository`: Encapsulated report storage supporting local in-memory mode (`memory`, default) or persistent AWS DynamoDB (`dynamodb`) with 45-minute TTL and 3-minute session throttling.
 - **Core Engines (`backend/engine/`)**: Arrival/departure prediction, Dijkstra crowd-aware transfer routing (plus `UNKNOWN` fallback), seeded Monte Carlo connection risk (keeping miss probability separate from evidence confidence), hysteresis state machine, deduplicated alert policy, and recovery ranking.
 - **Modular FastAPI Layer (`backend/api/`)**: `app.py`, `dependencies.py`, `errors.py` (structured error envelopes), `schemas.py`, and routers (`system`, `stations`, `crowd`, `journeys`).
 - **Dynamic Dashboard (`frontend/`)**: Loads registered stations, corridors, simulated trains, and station zones dynamically via API calls.
@@ -129,6 +129,44 @@ python -m venv .venv
 
 - Passenger Dashboard: `http://127.0.0.1:8000/`
 - Interactive OpenAPI Docs: `http://127.0.0.1:8000/docs`
+
+---
+
+## Local vs AWS DynamoDB Storage Configuration
+
+Fog Mode preserves local in-memory crowd storage by default and supports AWS DynamoDB persistence through environment variables:
+
+| Variable | Default | Description |
+|---|---|---|
+| `FOG_MODE_STORAGE_BACKEND` | `memory` | Storage provider selection: `memory` (`InMemoryCrowdReportRepository`) or `dynamodb` (`DynamoDBCrowdReportRepository`) |
+| `AWS_REGION` | `ap-southeast-2` | AWS region for DynamoDB |
+| `FOG_MODE_CROWD_TABLE` | `FogModeCrowdReports` | DynamoDB table name for crowd reports |
+
+### Local In-Memory Mode (Default)
+
+No AWS credentials or network calls are required, and `boto3` is not imported:
+
+```powershell
+$env:FOG_MODE_STORAGE_BACKEND = "memory"
+.\.venv\Scripts\python.exe -m uvicorn main:app --reload
+```
+
+### AWS DynamoDB Mode
+
+Uses the standard AWS credential chain (environment variables, shared credentials/profile, or IAM execution role such as `FogModeLambdaExecutionRole` in `ap-southeast-2`). Never hardcode AWS credentials in source files.
+
+```powershell
+$env:FOG_MODE_STORAGE_BACKEND = "dynamodb"
+$env:AWS_REGION = "ap-southeast-2"
+$env:FOG_MODE_CROWD_TABLE = "FogModeCrowdReports"
+.\.venv\Scripts\python.exe -m uvicorn main:app --reload
+```
+
+**DynamoDB table schema (`FogModeCrowdReports`):**
+- Partition key: `station_zone` (`String`, formatted `STATION_CODE#ZONE_ID`)
+- Sort key: `report_key` (`String`, deterministic `<UTC_ISO8601>#<report_id>`)
+- TTL attribute: `expires_at` (`Number`, Unix epoch seconds)
+- Access pattern: `list_reports(station_code, zone_id)` uses DynamoDB `Query` on `station_zone` (never `Scan`). Station-wide queries (`zone_id=None`) require adding a GSI on `station_code` and are intentionally rejected rather than scanning. `clear()` raises `NotImplementedError` to protect production records.
 
 ---
 

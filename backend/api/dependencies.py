@@ -33,13 +33,25 @@ class ServiceContainer:
     workflow: JourneyWorkflow
 
 
+def _build_crowd_repository(cfg: Settings) -> CrowdReportRepository:
+    if cfg.storage_backend == "dynamodb":
+        # Lazy import ensures local memory mode does not import boto3.
+        from backend.providers.crowd_dynamodb import DynamoDBCrowdReportRepository
+
+        return DynamoDBCrowdReportRepository(
+            table_name=cfg.crowd_table_name,
+            region_name=cfg.aws_region,
+        )
+    return InMemoryCrowdReportRepository()
+
+
 def create_container(settings: Optional[Settings] = None) -> ServiceContainer:
     cfg = settings or get_settings()
     registry = JsonStationRegistryProvider(cfg.station_registry_path)
     graph_provider = JsonStationGraphProvider(registry, cfg.station_graphs_dir)
     timetable_provider = JsonTimetableProvider(cfg.train_schedules_path)
     observation_provider = UnavailableLiveObservationProvider()
-    crowd_repository = InMemoryCrowdReportRepository()
+    crowd_repository = _build_crowd_repository(cfg)
     crowd_service = CrowdService(
         registry,
         graph_provider,
