@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class ServiceTests(unittest.TestCase):
     def test_load_demo_trains_and_find_onward(self):
         trains = load_train_schedules(ROOT / "data" / "train_schedules_demo.json")
-        after = datetime.fromisoformat("2026-12-18T12:30:00+05:30")
+        after = datetime.fromisoformat("2026-12-20T12:30:00+05:30")
         found = find_onward_trains(trains, "BZA", "VZM", after)
         self.assertEqual([t["train_number"] for t in found], ["12805", "12807"])
 

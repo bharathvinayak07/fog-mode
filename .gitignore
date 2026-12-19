@@ -10,3 +10,5 @@ htmlcov/
 .idea/
 .vscode/
 *.log
+build/
+dist/

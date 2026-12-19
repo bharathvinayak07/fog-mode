@@ -16,18 +16,18 @@ def bza_payload():
                 "train_number": "12671",
                 "origin_code": "MAS",
                 "destination_code": "BZA",
-                "scheduled_departure": "2026-12-18T06:00:00+05:30",
-                "scheduled_arrival": "2026-12-18T12:00:00+05:30",
+                "scheduled_departure": "2026-12-20T06:00:00+05:30",
+                "scheduled_arrival": "2026-12-20T12:00:00+05:30",
             },
             {
                 "train_number": "12805",
                 "origin_code": "BZA",
                 "destination_code": "VZM",
-                "scheduled_departure": "2026-12-18T13:00:00+05:30",
-                "scheduled_arrival": "2026-12-18T18:00:00+05:30",
+                "scheduled_departure": "2026-12-20T13:00:00+05:30",
+                "scheduled_arrival": "2026-12-20T18:00:00+05:30",
             },
         ],
-        "evaluated_at": "2026-12-18T11:30:00+05:30",
+        "evaluated_at": "2026-12-20T11:30:00+05:30",
         "start_platform_zone": "PLATFORM_1",
         "destination_platform_zone": "PLATFORM_5",
         "crowd_estimates": [],
@@ -49,18 +49,18 @@ def mas_payload():
                 "train_number": "12840",
                 "origin_code": "VZM",
                 "destination_code": "MAS",
-                "scheduled_departure": "2026-12-18T05:30:00+05:30",
-                "scheduled_arrival": "2026-12-18T11:15:00+05:30",
+                "scheduled_departure": "2026-12-20T05:30:00+05:30",
+                "scheduled_arrival": "2026-12-20T11:15:00+05:30",
             },
             {
                 "train_number": "12712",
                 "origin_code": "MAS",
                 "destination_code": "BZA",
-                "scheduled_departure": "2026-12-18T12:15:00+05:30",
-                "scheduled_arrival": "2026-12-18T18:15:00+05:30",
+                "scheduled_departure": "2026-12-20T12:15:00+05:30",
+                "scheduled_arrival": "2026-12-20T18:15:00+05:30",
             },
         ],
-        "evaluated_at": "2026-12-18T10:45:00+05:30",
+        "evaluated_at": "2026-12-20T10:45:00+05:30",
         "start_platform_zone": "PLATFORM_1",
         "destination_platform_zone": "PLATFORM_5",
         "crowd_estimates": [],
@@ -82,18 +82,18 @@ def vzm_unknown_payload():
                 "train_number": "12842",
                 "origin_code": "MAS",
                 "destination_code": "VZM",
-                "scheduled_departure": "2026-12-18T08:00:00+05:30",
-                "scheduled_arrival": "2026-12-18T12:50:00+05:30",
+                "scheduled_departure": "2026-12-20T08:00:00+05:30",
+                "scheduled_arrival": "2026-12-20T12:50:00+05:30",
             },
             {
                 "train_number": "12742",
                 "origin_code": "VZM",
                 "destination_code": "BZA",
-                "scheduled_departure": "2026-12-18T13:50:00+05:30",
-                "scheduled_arrival": "2026-12-18T19:50:00+05:30",
+                "scheduled_departure": "2026-12-20T13:50:00+05:30",
+                "scheduled_arrival": "2026-12-20T19:50:00+05:30",
             },
         ],
-        "evaluated_at": "2026-12-18T11:30:00+05:30",
+        "evaluated_at": "2026-12-20T11:30:00+05:30",
         "crowd_estimates": [],
         "data_is_fresh": True,
         "simulations": 1000,
@@ -184,7 +184,7 @@ class APITests(unittest.TestCase):
 
     def test_timezone_required(self):
         p = bza_payload()
-        p["evaluated_at"] = "2026-12-18T11:30:00"
+        p["evaluated_at"] = "2026-12-20T11:30:00"
         res = self.client.post("/journeys/evaluate", json=p)
         self.assertEqual(res.status_code, 422)
         self.assertEqual(res.json()["error"]["code"], "VALIDATION_ERROR")
@@ -219,7 +219,7 @@ class APITests(unittest.TestCase):
                 "cci": 140,
                 "level": "SEVERE",
                 "confidence": 0.8,
-                "estimated_at": "2026-12-18T11:25:00+05:30",
+                "estimated_at": "2026-12-20T11:25:00+05:30",
             }
         ]
         self.assertEqual(self.client.post("/journeys/evaluate", json=p).status_code, 422)

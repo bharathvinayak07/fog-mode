@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class RecoveryEngineTests(unittest.TestCase):
     def setUp(self):
         self.trains = load_train_schedules(ROOT / "data" / "train_schedules_demo.json")
-        self.now = datetime.fromisoformat("2026-12-18T13:15:00+05:30")
+        self.now = datetime.fromisoformat("2026-12-20T13:15:00+05:30")
 
     def test_finds_later_direct_trains(self):
         plan = recommend_recovery_options(

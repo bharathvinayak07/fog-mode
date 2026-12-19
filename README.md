@@ -53,12 +53,17 @@ The central `JourneyWorkflow` orchestrates the journey assessment by coordinatin
 | Station data | JSON-based providers |
 | Crowd reports | In-memory repository (default) or AWS DynamoDB (`FogModeCrowdReports`) |
 | Testing | Python unittest |
-
+| API Gateway | Amazon API Gateway HTTP API |
+| Compute | AWS Lambda, Python 3.13, Mangum |
+| Deployment | Amazon S3 |
+| Permissions | AWS IAM |
 ### Current Architecture Status
 
 The default local configuration uses bundled simulated timetables and station graphs with in-memory crowd-report storage. An optional AWS DynamoDB repository (`backend/providers/crowd_dynamodb.py`) persists crowd reports to `FogModeCrowdReports` when `FOG_MODE_STORAGE_BACKEND=dynamodb` is set. Official railway live feeds and platform-level crowd feeds are not connected.
 
-Lambda and API Gateway deployment remain separate from this storage milestone.
+Fog Mode supports local development and AWS deployment. The deployed AWS architecture uses Amazon API Gateway (HTTP API), AWS Lambda (Python 3.13), and Amazon DynamoDB for persistent crowd-report storage. The FastAPI application serves the passenger dashboard and static assets through API Gateway.
+
+Train schedules and station layouts remain simulated demonstration data. Live railway running-status feeds are not connected.
 
 ## Architecture Overview
 
@@ -170,6 +175,33 @@ $env:FOG_MODE_CROWD_TABLE = "FogModeCrowdReports"
 
 ---
 
+## AWS Deployment
+
+Fog Mode is deployed using the following AWS services:
+
+| AWS Service | Purpose |
+|---|---|
+| Amazon API Gateway | Public HTTP API |
+| AWS Lambda | Hosts the FastAPI backend |
+| Amazon DynamoDB | Persistent crowd-report storage |
+| Amazon S3 | Lambda deployment package storage |
+| AWS IAM | Lambda execution permissions |
+
+Deployment configuration:
+- Function: `FogModeBackend`
+- Runtime: Python 3.13
+- Handler: `backend.lambda_handler.handler`
+- Region: `ap-southeast-2`
+- DynamoDB table: `FogModeCrowdReports`
+- Storage backend: `dynamodb`
+
+To rebuild the deployment ZIP:
+
+```powershell
+.\scripts\package_lambda.ps1
+```
+
+The generated package is stored at `dist\fog-mode-lambda.zip`.
 ## API Endpoint Overview
 
 | Method | Path | Description |
@@ -192,12 +224,15 @@ $env:FOG_MODE_CROWD_TABLE = "FogModeCrowdReports"
 
 1. **Comfortable connection (`MAS → BZA → VZM`)**:
    - Click the `MAS → BZA → VZM (SIMULATED)` corridor button (loaded as default).
-   - Select `PLATFORM_1` to `PLATFORM_5` (or test **Prefer step-free routing** via `SOUTH_SUBWAY`), keep evaluation time at `2026-12-18T11:30` (`+05:30`), and click **Evaluate connection**.
+   - Select `PLATFORM_1` to `PLATFORM_5` (or test **Prefer step-free routing** via `SOUTH_SUBWAY`), keep evaluation time at `2026-12-20T11:30` (`+05:30`), and click **Evaluate connection**.
 2. **Second distinct station graph (`VZM → MAS → BZA`)**:
    - Click `VZM → MAS → BZA (SIMULATED)`. Notice the MAS zones (`FOOTBRIDGE_A`, `CONCOURSE`, `LIFT_CONCOURSE`, etc.) load dynamically and produce a `10.0`-minute base walk instead of BZA's `7.5`-minute base walk.
 3. **Testing `AT_RISK` and recovery options**:
-   - Expand **Optional: Caller-supplied incoming arrival observation**, enter `55` minutes delay, and evaluate. The journey transitions to `AT_RISK` and ranks simulated direct onward trains (e.g. `12807` for `BZA → VZM`, `12714` for `MAS → BZA`).
-4. **Testing an `UNKNOWN`-layout station (`MAS → VZM → BZA`)**:
+   - Expand **Optional: Caller-supplied incoming arrival observation**.
+   - Enter a simulated arrival delay of `30` minutes and observation confidence of `0.85`.
+   - Click **Evaluate connection**.
+   - Observe the increased connection miss probability, `AT_RISK` state, and recovery alternatives.
+   - Recovery suggestions are simulated and do not represent confirmed ticket availability.4. **Testing an `UNKNOWN`-layout station (`MAS → VZM → BZA`)**:
    - Click `MAS → VZM → BZA (UNKNOWN)`. Both the journey zone selectors and the crowd-reporting panel disable zone selection, `POST /journeys/evaluate` falls back to the unverified `15.0`-minute `ESTIMATED` transfer duration, and `connection_risk.confidence` is reduced with explicit warnings.
 5. **Crowd reporting**:
    - Select `BZA` or `MAS` in **Zone crowd reporting**, choose a zone (e.g., `CENTRAL_FOB` or `FOOTBRIDGE_A`), submit `HIGH` or `SEVERE`, and re-evaluate a journey passing through that zone.
@@ -214,15 +249,19 @@ $env:FOG_MODE_CROWD_TABLE = "FogModeCrowdReports"
 
 ---
 
+
 ## Known Limitations
 
-- In-memory state for crowd reports (`InMemoryCrowdReportRepository`), journey state hysteresis (`JourneyStateEngine`), and alert deduplication (`AlertPolicy`) resets when the server restarts.
-- No authorised live train running feed, PRS/UTS ticket verification, or seat availability check is connected.
-- Predictions, Monte Carlo distributions, crowd multipliers, and recovery scores are uncalibrated product heuristics.
-- Supports exactly two journey legs per evaluation.
-
----
-
+- Train schedules and station timetable records are simulated.
+- Live railway running-status feeds are unavailable.
+- Some station layouts, including VZM, remain UNKNOWN and use conservative estimated transfer durations.
+- Crowd reports are passenger-submitted and not independently verified.
+- Local mode uses in-memory crowd storage; AWS mode uses DynamoDB persistence.
+- Journey state and alert deduplication are not persistently stored.
+- Risk probabilities and recovery scores are heuristic and not calibrated against operational railway datasets.
+- Recovery alternatives are suggestions, not confirmed reservations.
+- Ticket validity, seat availability, booking, and boarding authority are not verified.
+- The system currently supports exactly two journey legs.
 ## Troubleshooting Common Windows Errors
 
 1. **`Activate.ps1 cannot be loaded because running scripts is disabled on this system`**:

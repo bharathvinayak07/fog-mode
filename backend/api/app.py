@@ -27,7 +27,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     app.state.container = create_container(cfg)
     register_exception_handlers(app)
 
-    frontend_dir = cfg.project_root / "frontend"
+    frontend_dir = cfg.frontend_dir
     if frontend_dir.exists():
         app.mount("/static", StaticFiles(directory=frontend_dir), name="static")
 

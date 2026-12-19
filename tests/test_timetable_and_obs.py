@@ -21,22 +21,22 @@ class TimetableAndObservationProviderTests(unittest.TestCase):
     def setUp(self):
         self.settings = get_settings(ROOT)
         self.timetable = JsonTimetableProvider(self.settings.train_schedules_path)
-        self.now = datetime.fromisoformat("2026-12-18T11:30:00+05:30")
+        self.now = datetime.fromisoformat("2026-12-20T11:30:00+05:30")
 
     def test_timetable_provider_reports_simulated_provenance_and_finds_corridors(self):
         self.assertEqual(self.timetable.get_availability(), DataAvailability.SIMULATED)
         bza_to_vzm = self.timetable.find_onward_trains(
-            "BZA", "VZM", datetime.fromisoformat("2026-12-18T12:30:00+05:30")
+            "BZA", "VZM", datetime.fromisoformat("2026-12-20T12:30:00+05:30")
         )
         self.assertEqual([t["train_number"] for t in bza_to_vzm], ["12805", "12807"])
 
         mas_to_bza = self.timetable.find_onward_trains(
-            "MAS", "BZA", datetime.fromisoformat("2026-12-18T12:00:00+05:30")
+            "MAS", "BZA", datetime.fromisoformat("2026-12-20T12:00:00+05:30")
         )
         self.assertEqual([t["train_number"] for t in mas_to_bza], ["12712", "12714"])
 
         vzm_to_bza = self.timetable.find_onward_trains(
-            "VZM", "BZA", datetime.fromisoformat("2026-12-18T13:00:00+05:30")
+            "VZM", "BZA", datetime.fromisoformat("2026-12-20T13:00:00+05:30")
         )
         self.assertEqual([t["train_number"] for t in vzm_to_bza], ["12742", "12744"])
 
@@ -76,7 +76,7 @@ class TimetableAndObservationProviderTests(unittest.TestCase):
             train_number="12671",
             station_code="BZA",
             event_type="ARRIVAL",
-            predicted_time=datetime.fromisoformat("2026-12-18T12:25:00+05:30"),
+            predicted_time=datetime.fromisoformat("2026-12-20T12:25:00+05:30"),
             observed_at=self.now,
             source=DataSource.SIMULATED,
             delay_minutes=25.0,

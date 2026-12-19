@@ -25,17 +25,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class JourneyWorkflowTests(unittest.TestCase):
     def setUp(self):
-        self.now = datetime.fromisoformat("2026-12-18T11:30:00+05:30")
+        self.now = datetime.fromisoformat("2026-12-20T11:30:00+05:30")
         self.legs = (
             TrainLeg(
                 "12671", "MAS", "BZA",
-                datetime.fromisoformat("2026-12-18T06:00:00+05:30"),
-                datetime.fromisoformat("2026-12-18T12:00:00+05:30"),
+                datetime.fromisoformat("2026-12-20T06:00:00+05:30"),
+                datetime.fromisoformat("2026-12-20T12:00:00+05:30"),
             ),
             TrainLeg(
                 "12805", "BZA", "VZM",
-                datetime.fromisoformat("2026-12-18T13:00:00+05:30"),
-                datetime.fromisoformat("2026-12-18T18:00:00+05:30"),
+                datetime.fromisoformat("2026-12-20T13:00:00+05:30"),
+                datetime.fromisoformat("2026-12-20T18:00:00+05:30"),
             ),
         )
         self.journey = Journey(
@@ -151,13 +151,13 @@ class JourneyWorkflowTests(unittest.TestCase):
         mas_legs = (
             TrainLeg(
                 "12840", "VZM", "MAS",
-                datetime.fromisoformat("2026-12-18T05:30:00+05:30"),
-                datetime.fromisoformat("2026-12-18T11:15:00+05:30"),
+                datetime.fromisoformat("2026-12-20T05:30:00+05:30"),
+                datetime.fromisoformat("2026-12-20T11:15:00+05:30"),
             ),
             TrainLeg(
                 "12712", "MAS", "BZA",
-                datetime.fromisoformat("2026-12-18T12:15:00+05:30"),
-                datetime.fromisoformat("2026-12-18T18:15:00+05:30"),
+                datetime.fromisoformat("2026-12-20T12:15:00+05:30"),
+                datetime.fromisoformat("2026-12-20T18:15:00+05:30"),
             ),
         )
         mas_journey = Journey(
@@ -167,7 +167,7 @@ class JourneyWorkflowTests(unittest.TestCase):
         )
         mas_result = workflow.evaluate(
             mas_journey,
-            datetime.fromisoformat("2026-12-18T10:45:00+05:30"),
+            datetime.fromisoformat("2026-12-20T10:45:00+05:30"),
             start_platform_zone="PLATFORM_1",
             destination_platform_zone="PLATFORM_5",
             data_is_fresh=True,
@@ -189,13 +189,13 @@ class JourneyWorkflowTests(unittest.TestCase):
         vzm_legs = (
             TrainLeg(
                 "12842", "MAS", "VZM",
-                datetime.fromisoformat("2026-12-18T08:00:00+05:30"),
-                datetime.fromisoformat("2026-12-18T12:50:00+05:30"),
+                datetime.fromisoformat("2026-12-20T08:00:00+05:30"),
+                datetime.fromisoformat("2026-12-20T12:50:00+05:30"),
             ),
             TrainLeg(
                 "12742", "VZM", "BZA",
-                datetime.fromisoformat("2026-12-18T13:50:00+05:30"),
-                datetime.fromisoformat("2026-12-18T19:50:00+05:30"),
+                datetime.fromisoformat("2026-12-20T13:50:00+05:30"),
+                datetime.fromisoformat("2026-12-20T19:50:00+05:30"),
             ),
         )
         vzm_journey = Journey(
@@ -232,25 +232,25 @@ class JourneyWorkflowTests(unittest.TestCase):
         comfortable_legs = (
             TrainLeg(
                 "12842", "MAS", "VZM",
-                datetime.fromisoformat("2026-12-18T08:00:00+05:30"),
-                datetime.fromisoformat("2026-12-18T12:50:00+05:30"),
+                datetime.fromisoformat("2026-12-20T08:00:00+05:30"),
+                datetime.fromisoformat("2026-12-20T12:50:00+05:30"),
             ),
             TrainLeg(
                 "12742", "VZM", "BZA",
-                datetime.fromisoformat("2026-12-18T13:50:00+05:30"),
-                datetime.fromisoformat("2026-12-18T19:50:00+05:30"),
+                datetime.fromisoformat("2026-12-20T13:50:00+05:30"),
+                datetime.fromisoformat("2026-12-20T19:50:00+05:30"),
             ),
         )
         tight_legs = (
             TrainLeg(
                 "12842", "MAS", "VZM",
-                datetime.fromisoformat("2026-12-18T08:00:00+05:30"),
-                datetime.fromisoformat("2026-12-18T12:50:00+05:30"),
+                datetime.fromisoformat("2026-12-20T08:00:00+05:30"),
+                datetime.fromisoformat("2026-12-20T12:50:00+05:30"),
             ),
             TrainLeg(
                 "CUSTOM_TIGHT", "VZM", "BZA",
-                datetime.fromisoformat("2026-12-18T12:55:00+05:30"),
-                datetime.fromisoformat("2026-12-18T18:55:00+05:30"),
+                datetime.fromisoformat("2026-12-20T12:55:00+05:30"),
+                datetime.fromisoformat("2026-12-20T18:55:00+05:30"),
             ),
         )
         comfortable = workflow.evaluate(
@@ -270,8 +270,8 @@ class JourneyWorkflowTests(unittest.TestCase):
         bad_legs = (
             TrainLeg(
                 "12671", "VZM", "BZA",
-                datetime.fromisoformat("2026-12-18T06:00:00+05:30"),
-                datetime.fromisoformat("2026-12-18T12:00:00+05:30"),
+                datetime.fromisoformat("2026-12-20T06:00:00+05:30"),
+                datetime.fromisoformat("2026-12-20T12:00:00+05:30"),
             ),
             self.legs[1],
         )

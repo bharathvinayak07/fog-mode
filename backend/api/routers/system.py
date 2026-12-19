@@ -10,7 +10,7 @@ router = APIRouter(tags=["system"])
 
 @router.get("/", include_in_schema=False)
 def passenger_dashboard(container: ServiceContainer = Depends(get_container)):
-    index_path = container.settings.project_root / "frontend" / "index.html"
+    index_path = container.settings.frontend_dir / "index.html"
     if index_path.exists():
         return FileResponse(index_path)
     return {
