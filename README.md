@@ -1,6 +1,6 @@
-# Fog Mode v2 — Multi-Station Connection Intelligence Platform
+# Fog Mode  — Multi-Station Connection Intelligence Platform
 
-Fog Mode v2 is a station-independent Indian railway two-leg connection monitoring, crowd intelligence, and recovery platform built with FastAPI and a dynamic vanilla-JS passenger dashboard.
+Fog Mode is a station-independent Indian railway two-leg connection monitoring, crowd intelligence, and recovery platform built with FastAPI and a dynamic vanilla-JS passenger dashboard.
 
 > **Data Integrity Notice:** All bundled timetables and station graphs (`MAS`, `BZA`) are explicitly labelled `SIMULATED` demonstration fixtures. Registered stations without a layout (`VZM`) enter an explicit `UNKNOWN` state using a conservative fallback estimate. **No live railway feed, Google Maps platform crowd feed, or ticket booking authority is connected.**
 
@@ -22,6 +22,43 @@ Fog Mode v2 is a station-independent Indian railway two-leg connection monitorin
 ### Data Integrity Contract
 
 ![Fog Mode data integrity](assets/fog-mode-data-integrity.png)
+## System Architecture
+
+Fog Mode v2 follows a layered software architecture that separates passenger interaction, API handling, application services, journey intelligence, and data access.
+
+The central `JourneyWorkflow` orchestrates the journey assessment by coordinating station information, timetable data, observations, prediction, transfer estimation, connection risk, journey state, alerts, and recovery recommendations.
+
+![Fog Mode v2 Software System Architecture](assets/fog-mode-architecture.png)
+
+### End-to-End Processing Flow
+
+1. **Passenger Input:** The passenger configures a two-leg journey through the web dashboard.
+2. **API Processing:** FastAPI routers validate and handle journey, station, and crowd-report requests.
+3. **Workflow Orchestration:** `JourneyWorkflow` resolves the required station, timetable, and observation information.
+4. **Prediction and Transfer:** The engines estimate train arrival/departure times and station transfer duration.
+5. **Connection Risk:** Monte Carlo simulation estimates the probability of missing the connecting train. Assessment confidence is reported separately.
+6. **Journey State:** The system determines whether the journey remains under monitoring or becomes `AT_RISK`.
+7. **Recovery:** When the journey becomes `AT_RISK`, the recovery engine evaluates onward alternatives.
+8. **Dashboard Response:** The passenger receives the assessment, warnings, confidence, and recovery suggestions.
+
+### Implemented Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, Vanilla JavaScript |
+| Backend | Python, FastAPI |
+| API | HTTP REST |
+| Prediction | Python, probabilistic estimation |
+| Risk assessment | Monte Carlo simulation |
+| Station data | JSON-based providers |
+| Crowd reports | In-memory repository |
+| Testing | Python unittest |
+
+### Current Architecture Status
+
+The current implementation runs locally. It uses bundled simulated timetables and station graphs, with in-memory crowd-report storage. Official railway live feeds and platform-level crowd feeds are not connected.
+
+AWS integration is a separate development milestone and is not part of the currently deployed architecture.
 
 ## Architecture Overview
 
@@ -52,7 +89,7 @@ Fog Mode v2 is a station-independent Indian railway two-leg connection monitorin
 ### 1. Open the project directory
 
 ```powershell
-cd C:\Users\Admin\.gemini\antigravity\scratch\fog_mode_v2
+cd fog_mode_v2
 ```
 
 ### 2. Create and activate a virtual environment
@@ -162,6 +199,6 @@ python -m venv .venv
      .\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8010
      ```
 3. **`ModuleNotFoundError: No module named 'backend'`**:
-   - Ensure your working directory is `C:\Users\Admin\.gemini\antigravity\scratch\fog_mode_v2` before running `python -m unittest` or `uvicorn main:app`.
+   - Ensure your terminal is opened in the project root directory before running the test suite or starting the application.
 4. **Browser shows stale JavaScript/CSS after updates**:
    - Hard-refresh (`Ctrl + F5`) in the browser.
