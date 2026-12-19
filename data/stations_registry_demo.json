@@ -1,0 +1,61 @@
+{
+  "data_notice": "SIMULATED / ILLUSTRATIVE STATION REGISTRY FOR SOFTWARE TESTING. Layouts are illustrative examples, not verified railway maps; live railway feeds are not connected.",
+  "stations": [
+    {
+      "station_code": "MAS",
+      "station_name": "Chennai Central",
+      "latitude": 13.0827,
+      "longitude": 80.2757,
+      "railway_zone": "SR",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "layout_availability": "SIMULATED",
+      "timetable_availability": "SIMULATED",
+      "live_feed_availability": "UNAVAILABLE",
+      "crowd_availability": "REPORTED",
+      "graph_file": "mas_demo.json",
+      "data_notice": "Illustrative simulated MAS station layout for multi-station testing; not a verified railway map.",
+      "metadata": {
+        "station_category": "TERMINAL_INTERCHANGE",
+        "supports_step_free_metadata": true
+      }
+    },
+    {
+      "station_code": "BZA",
+      "station_name": "Vijayawada Junction",
+      "latitude": 16.5186,
+      "longitude": 80.6197,
+      "railway_zone": "SCR",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "layout_availability": "SIMULATED",
+      "timetable_availability": "SIMULATED",
+      "live_feed_availability": "UNAVAILABLE",
+      "crowd_availability": "REPORTED",
+      "graph_file": "bza_demo.json",
+      "data_notice": "Illustrative simulated BZA station layout for multi-station testing; not a verified railway map.",
+      "metadata": {
+        "station_category": "MAJOR_JUNCTION",
+        "supports_step_free_metadata": true
+      }
+    },
+    {
+      "station_code": "VZM",
+      "station_name": "Vizianagaram",
+      "latitude": 18.1167,
+      "longitude": 83.4167,
+      "railway_zone": "ECoR",
+      "city": "Vizianagaram",
+      "state": "Andhra Pradesh",
+      "layout_availability": "UNKNOWN",
+      "timetable_availability": "SIMULATED",
+      "live_feed_availability": "UNAVAILABLE",
+      "crowd_availability": "UNKNOWN",
+      "graph_file": null,
+      "data_notice": "Registered station with UNKNOWN layout and crowd data; no station transfer graph has been verified or configured.",
+      "metadata": {
+        "station_category": "JUNCTION"
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "data_notice": "SIMULATED DEMO TIMETABLE. Not live railway information.",
+  "trains": [
+    {
+      "train_number": "12671",
+      "name": "Sample MAS-BZA Express",
+      "origin_code": "MAS",
+      "destination_code": "BZA",
+      "departure": "2026-12-18T06:00:00+05:30",
+      "arrival": "2026-12-18T12:00:00+05:30",
+      "source": "SIMULATED"
+    },
+    {
+      "train_number": "12805",
+      "name": "Sample BZA-VZM Express",
+      "origin_code": "BZA",
+      "destination_code": "VZM",
+      "departure": "2026-12-18T13:00:00+05:30",
+      "arrival": "2026-12-18T18:00:00+05:30",
+      "source": "SIMULATED"
+    },
+    {
+      "train_number": "12807",
+      "name": "Sample BZA-VZM Later Service",
+      "origin_code": "BZA",
+      "destination_code": "VZM",
+      "departure": "2026-12-18T14:30:00+05:30",
+      "arrival": "2026-12-18T19:30:00+05:30",
+      "source": "SIMULATED"
+    },
+    {
+      "train_number": "12718",
+      "name": "Sample MAS-BZA Day Service",
+      "origin_code": "MAS",
+      "destination_code": "BZA",
+      "departure": "2026-12-18T07:00:00+05:30",
+      "arrival": "2026-12-18T13:15:00+05:30",
+      "source": "SIMULATED"
+    },
+    {
+      "train_number": "12840",
+      "name": "Sample VZM-MAS Morning Express",
+      "origin_code": "VZM",
+      "destination_code": "MAS",
+      "departure": "2026-12-18T05:30:00+05:30",
+      "arrival": "2026-12-18T11:15:00+05:30",
+      "source": "SIMULATED"
+    },
+    {
+      "train_number": "12712",
+      "name": "Sample MAS-BZA Afternoon Express",
+      "origin_code": "MAS",
+      "destination_code": "BZA",
+      "departure": "2026-12-18T12:15:00+05:30",
+      "arrival": "2026-12-18T18:15:00+05:30",
+      "source": "SIMULATED"
+    },
+    {
+      "train_number": "12714",
+      "name": "Sample MAS-BZA Evening Recovery",
+      "origin_code": "MAS",
+      "destination_code": "BZA",
+      "departure": "2026-12-18T14:00:00+05:30",
+      "arrival": "2026-12-18T20:00:00+05:30",
+      "source": "SIMULATED"
+    },
+    {
+      "train_number": "12842",
+      "name": "Sample MAS-VZM Morning Service",
+      "origin_code": "MAS",
+      "destination_code": "VZM",
+      "departure": "2026-12-18T08:00:00+05:30",
+      "arrival": "2026-12-18T12:50:00+05:30",
+      "source": "SIMULATED"
+    },
+    {
+      "train_number": "12742",
+      "name": "Sample VZM-BZA Afternoon Express",
+      "origin_code": "VZM",
+      "destination_code": "BZA",
+      "departure": "2026-12-18T13:50:00+05:30",
+      "arrival": "2026-12-18T19:50:00+05:30",
+      "source": "SIMULATED"
+    },
+    {
+      "train_number": "12744",
+      "name": "Sample VZM-BZA Later Recovery",
+      "origin_code": "VZM",
+      "destination_code": "BZA",
+      "departure": "2026-12-18T15:30:00+05:30",
+      "arrival": "2026-12-18T21:30:00+05:30",
+      "source": "SIMULATED"
+    }
+  ]
+}

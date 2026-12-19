@@ -1,0 +1,207 @@
+{
+  "station_code": "BZA",
+  "station_name": "Vijayawada Junction",
+  "availability": "SIMULATED",
+  "data_notice": "Illustrative simulated BZA station graph for software testing; not an official station map or measured walking times.",
+  "zones": [
+    {
+      "zone_id": "WEST_ENTRANCE",
+      "zone_type": "ENTRANCE",
+      "display_name": "West Booking Entrance",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "MAIN_CONCOURSE",
+      "zone_type": "CONCOURSE",
+      "display_name": "Vijayawada Main Concourse",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "PLATFORM_1",
+      "zone_type": "PLATFORM",
+      "display_name": "Platform 1",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "PLATFORM_2",
+      "zone_type": "PLATFORM",
+      "display_name": "Platform 2",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "CENTRAL_FOB",
+      "zone_type": "FOOTBRIDGE",
+      "display_name": "Central Foot Overbridge",
+      "accessible": true,
+      "floor_level": "UPPER",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "SOUTH_SUBWAY",
+      "zone_type": "SUBWAY",
+      "display_name": "South Passenger Subway",
+      "accessible": true,
+      "floor_level": "LOWER",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "LIFT_NORTH",
+      "zone_type": "LIFT",
+      "display_name": "North FOB Lift",
+      "accessible": true,
+      "floor_level": "ALL",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "PLATFORM_5",
+      "zone_type": "PLATFORM",
+      "display_name": "Platform 5",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "PLATFORM_6",
+      "zone_type": "PLATFORM",
+      "display_name": "Platform 6",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "EAST_EXIT",
+      "zone_type": "EXIT",
+      "display_name": "East Exit Gate",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    }
+  ],
+  "connections": [
+    {
+      "from_zone": "WEST_ENTRANCE",
+      "to_zone": "MAIN_CONCOURSE",
+      "minutes": 1.5,
+      "bidirectional": true,
+      "route_type": "WALKWAY",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "MAIN_CONCOURSE",
+      "to_zone": "PLATFORM_1",
+      "minutes": 1.5,
+      "bidirectional": true,
+      "route_type": "WALKWAY",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "PLATFORM_1",
+      "to_zone": "CENTRAL_FOB",
+      "minutes": 4.0,
+      "bidirectional": true,
+      "route_type": "STAIRS",
+      "step_free": false,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "PLATFORM_1",
+      "to_zone": "LIFT_NORTH",
+      "minutes": 2.0,
+      "bidirectional": true,
+      "route_type": "WALKWAY",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "LIFT_NORTH",
+      "to_zone": "CENTRAL_FOB",
+      "minutes": 2.5,
+      "bidirectional": true,
+      "route_type": "LIFT",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "PLATFORM_2",
+      "to_zone": "CENTRAL_FOB",
+      "minutes": 3.0,
+      "bidirectional": true,
+      "route_type": "STAIRS",
+      "step_free": false,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "CENTRAL_FOB",
+      "to_zone": "PLATFORM_5",
+      "minutes": 3.5,
+      "bidirectional": true,
+      "route_type": "STAIRS",
+      "step_free": false,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "CENTRAL_FOB",
+      "to_zone": "PLATFORM_6",
+      "minutes": 4.0,
+      "bidirectional": true,
+      "route_type": "STAIRS",
+      "step_free": false,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "PLATFORM_1",
+      "to_zone": "SOUTH_SUBWAY",
+      "minutes": 3.0,
+      "bidirectional": true,
+      "route_type": "RAMP",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "PLATFORM_2",
+      "to_zone": "SOUTH_SUBWAY",
+      "minutes": 3.0,
+      "bidirectional": true,
+      "route_type": "RAMP",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "SOUTH_SUBWAY",
+      "to_zone": "PLATFORM_5",
+      "minutes": 5.0,
+      "bidirectional": true,
+      "route_type": "RAMP",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "SOUTH_SUBWAY",
+      "to_zone": "PLATFORM_6",
+      "minutes": 5.5,
+      "bidirectional": true,
+      "route_type": "RAMP",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "PLATFORM_6",
+      "to_zone": "EAST_EXIT",
+      "minutes": 2.0,
+      "bidirectional": true,
+      "route_type": "WALKWAY",
+      "step_free": true,
+      "availability": "SIMULATED"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "journey_id": "J-DEMO-1",
+  "passenger_ref": "LOCAL-DEMO",
+  "origin_code": "MAS",
+  "interchange_code": "BZA",
+  "destination_code": "VZM",
+  "legs": [
+    {
+      "train_number": "12671",
+      "origin_code": "MAS",
+      "destination_code": "BZA",
+      "scheduled_departure": "2026-12-18T06:00:00+05:30",
+      "scheduled_arrival": "2026-12-18T12:00:00+05:30"
+    },
+    {
+      "train_number": "12805",
+      "origin_code": "BZA",
+      "destination_code": "VZM",
+      "scheduled_departure": "2026-12-18T13:00:00+05:30",
+      "scheduled_arrival": "2026-12-18T18:00:00+05:30"
+    }
+  ],
+  "evaluated_at": "2026-12-18T11:30:00+05:30",
+  "start_platform_zone": "PLATFORM_1",
+  "destination_platform_zone": "PLATFORM_5",
+  "crowd_estimates": [],
+  "data_is_fresh": true,
+  "simulations": 1000,
+  "seed": 7
+}

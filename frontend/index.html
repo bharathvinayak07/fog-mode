@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fog Mode v2 | Multi-Station Connection Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span aria-hidden="true">F</span>
+        <div>
+          <strong>FOG MODE</strong>
+          <small>MULTI-STATION CONNECTION INTELLIGENCE</small>
+        </div>
+      </a>
+      <div class="topbar-meta">
+        <span id="live-status-pill" class="status-pill warn">
+          <i></i> LIVE FEED: CHECKING…
+        </span>
+        <a class="docs-link" href="/docs">API Docs</a>
+      </div>
+    </header>
+
+    <div class="provenance-banner" role="region" aria-label="Data provenance notice">
+      <strong>Data provenance:</strong>
+      <span id="global-provenance-text">
+        Timetables and station graphs loaded from local configuration may be <code>SIMULATED</code> or <code>UNKNOWN</code>.
+        No live railway feed, Google Maps crowd feed, or ticket booking authority is connected.
+      </span>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">INDIAN RAILWAYS TRANSFER RISK &amp; RECOVERY</div>
+        <h1>Plan multi-station<br><em>connections transparently.</em></h1>
+        <p>
+          Evaluate two-leg railway interchange risk across registered stations, submit zone-level passenger crowd
+          observations, and inspect recovery alternatives with explicit data-availability provenance.
+        </p>
+      </section>
+
+      <section class="workspace-grid">
+        <!-- LEFT: JOURNEY PLANNER -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">01 / JOURNEY CONFIGURATION</div>
+              <h2>Evaluate a two-leg connection</h2>
+            </div>
+            <span id="timetable-badge" class="badge simulated">TIMETABLE: LOADING…</span>
+          </div>
+
+          <div class="corridor-bar" aria-label="Simulated demo corridors">
+            <span class="bar-label">Demo corridors (SIMULATED):</span>
+            <div id="demo-corridors" class="corridor-pills">
+              <span class="muted">Loading corridors…</span>
+            </div>
+          </div>
+
+          <form id="journey-form">
+            <div class="fields three">
+              <label>
+                Origin station
+                <select id="origin" required></select>
+              </label>
+              <label>
+                Interchange station
+                <select id="interchange" required></select>
+              </label>
+              <label>
+                Destination station
+                <select id="destination" required></select>
+              </label>
+            </div>
+
+            <div id="interchange-meta" class="station-meta-card">
+              Loading registered station metadata…
+            </div>
+
+            <div class="leg-header">
+              <b>1</b>
+              <div>
+                <strong>Incoming train</strong>
+                <small>Select from simulated timetable or enter leg details</small>
+              </div>
+            </div>
+            <div class="fields two-wide">
+              <label>
+                Simulated service (<span id="leg1-corridor-label">Origin → Interchange</span>)
+                <select id="train1-select"></select>
+              </label>
+              <label>
+                Train number
+                <input id="train1" value="12671" required>
+              </label>
+            </div>
+            <div class="fields two">
+              <label>
+                Scheduled departure
+                <input id="depart1" type="datetime-local" value="2026-12-18T06:00" required>
+              </label>
+              <label>
+                Scheduled arrival (at interchange)
+                <input id="arrive1" type="datetime-local" value="2026-12-18T12:00" required>
+              </label>
+            </div>
+
+            <div class="leg-header">
+              <b>2</b>
+              <div>
+                <strong>Connecting onward train</strong>
+                <small>Select from simulated timetable or enter leg details</small>
+              </div>
+            </div>
+            <div class="fields two-wide">
+              <label>
+                Simulated service (<span id="leg2-corridor-label">Interchange → Destination</span>)
+                <select id="train2-select"></select>
+              </label>
+              <label>
+                Train number
+                <input id="train2" value="12805" required>
+              </label>
+            </div>
+            <div class="fields two">
+              <label>
+                Scheduled departure (from interchange)
+                <input id="depart2" type="datetime-local" value="2026-12-18T13:00" required>
+              </label>
+              <label>
+                Scheduled arrival (at destination)
+                <input id="arrive2" type="datetime-local" value="2026-12-18T18:00" required>
+              </label>
+            </div>
+
+            <div class="leg-header">
+              <b>3</b>
+              <div>
+                <strong>Evaluation clock &amp; transfer preferences</strong>
+                <small>Zones load dynamically from the interchange station graph</small>
+              </div>
+            </div>
+            <div class="fields two">
+              <label>
+                Evaluation date &amp; time
+                <input id="evaluated-at" type="datetime-local" value="2026-12-18T11:30" required>
+              </label>
+              <label>
+                Timezone offset
+                <select id="timezone-offset">
+                  <option value="+05:30" selected>IST (+05:30)</option>
+                  <option value="+00:00">UTC (+00:00)</option>
+                  <option id="browser-tz-option" value="LOCAL">Browser local</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="fields two">
+              <label>
+                Arrival platform / start zone
+                <select id="start-zone"></select>
+              </label>
+              <label>
+                Connecting platform / end zone
+                <select id="end-zone"></select>
+              </label>
+            </div>
+
+            <div id="layout-notice-box" class="inline-notice hidden" role="status"></div>
+
+            <div class="prefs-row">
+              <label class="checkbox-label">
+                <input id="step-free-only" type="checkbox">
+                <span>Prefer step-free routing (lifts / ramps / subways only)</span>
+              </label>
+              <label class="inline-select-label">
+                Alternative ticket context
+                <select id="ticket-status">
+                  <option value="UNKNOWN" selected>Unknown (unverified)</option>
+                  <option value="ALREADY_HELD">Already held (unverified)</option>
+                  <option value="NEEDS_PURCHASE">Needs purchase</option>
+                  <option value="VALIDITY_UNCONFIRMED">Validity unconfirmed</option>
+                </select>
+              </label>
+            </div>
+
+            <details class="optional-obs">
+              <summary>Optional: Caller-supplied incoming arrival observation (SIMULATED / MANUAL)</summary>
+              <p class="small-help">
+                No live railway feed is connected. Leave blank to evaluate scheduled times with wide heuristic uncertainty,
+                or supply an observation (for example, +55 min delay) to test AT_RISK alerts and recovery ranking.
+              </p>
+              <div class="fields two">
+                <label>
+                  Reported arrival delay (minutes)
+                  <input id="obs-delay" type="number" step="1" min="-30" max="600" placeholder="Leave blank for UNAVAILABLE">
+                </label>
+                <label>
+                  Observation confidence (0.0 – 1.0)
+                  <input id="obs-confidence" type="number" step="0.05" min="0" max="1" value="0.85">
+                </label>
+              </div>
+            </details>
+
+            <div id="form-error" class="alert-box error hidden" role="alert"></div>
+
+            <button id="evaluate-btn" type="submit" class="primary-btn">
+              <span>Evaluate connection</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- RIGHT: CROWD REPORTING & TRANSPARENCY -->
+        <aside class="sidebar">
+          <div class="panel">
+            <div class="panel-header compact">
+              <div>
+                <div class="eyebrow">02 / PASSENGER CROWD SIGNAL</div>
+                <h2>Zone crowd reporting</h2>
+              </div>
+              <span class="badge reported">45-MIN TTL</span>
+            </div>
+            <p class="small-help">
+              Submit observations for any registered station with a known layout. Stations with
+              <code>UNKNOWN</code> layouts cannot accept zone reports. Missing data is shown as <code>UNKNOWN</code>, never <code>LOW</code>.
+            </p>
+
+            <form id="crowd-form">
+              <div class="fields one">
+                <label>
+                  Station
+                  <select id="crowd-station" required></select>
+                </label>
+                <label>
+                  Station zone
+                  <select id="crowd-zone" required></select>
+                </label>
+              </div>
+
+              <div id="crowd-current-status" class="crowd-status-card" aria-live="polite">
+                Select a station and zone to check recent passenger reports.
+              </div>
+
+              <div class="fields one">
+                <label>
+                  Observed crowd level
+                  <select id="crowd-level">
+                    <option value="LOW">LOW — Clear movement</option>
+                    <option value="NORMAL" selected>NORMAL — Steady flow</option>
+                    <option value="HIGH">HIGH — Slowed walkways/FOB</option>
+                    <option value="SEVERE">SEVERE — Heavy congestion</option>
+                  </select>
+                </label>
+              </div>
+
+              <button id="report-crowd-btn" type="submit" class="secondary-btn">
+                Submit crowd report
+              </button>
+              <div id="crowd-feedback" class="crowd-feedback" aria-live="polite">
+                Uses a temporary browser-session token for 3-minute duplicate throttling.
+              </div>
+            </form>
+          </div>
+
+          <div class="panel transparency-card">
+            <div class="eyebrow">DATA INTEGRITY CONTRACT</div>
+            <ul>
+              <li><strong>SIMULATED:</strong> Bundled timetables and MAS/BZA station graphs are illustrative test fixtures.</li>
+              <li><strong>UNKNOWN:</strong> Incomplete stations (e.g. VZM) use a 15.0 min conservative fallback, never a fabricated route.</li>
+              <li><strong>UNAVAILABLE:</strong> No official railway live feed or Google Maps platform crowd feed is connected.</li>
+              <li><strong>NO BOARDING AUTHORITY:</strong> Recovery suggestions do not verify seat availability or ticket validity.</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="results" class="results hidden" aria-live="polite">
+        <div class="results-header">
+          <div>
+            <div class="eyebrow">03 / CONNECTION INTELLIGENCE</div>
+            <h2>Journey assessment</h2>
+          </div>
+          <span id="received-at" class="muted mono"></span>
+        </div>
+
+        <div id="warnings-container" class="warnings-stack hidden"></div>
+
+        <div id="provenance-strip" class="provenance-strip"></div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <small>CONNECTION MISS PROBABILITY</small>
+            <strong id="metric-miss-prob">—</strong>
+            <div class="meter" aria-hidden="true"><div id="risk-meter-fill" class="meter-fill"></div></div>
+            <span id="metric-risk-band">—</span>
+          </div>
+          <div class="metric-card">
+            <small>ASSESSMENT CONFIDENCE (SEPARATE)</small>
+            <strong id="metric-confidence">—</strong>
+            <div class="meter" aria-hidden="true"><div id="conf-meter-fill" class="meter-fill conf"></div></div>
+            <span id="metric-confidence-note">Reflects layout, feed &amp; crowd evidence</span>
+          </div>
+          <div class="metric-card">
+            <small>ESTIMATED TRANSFER TIME</small>
+            <strong id="metric-transfer-mins">—</strong>
+            <span id="metric-transfer-basis">—</span>
+          </div>
+          <div class="metric-card">
+            <small>JOURNEY STATE &amp; MARGIN</small>
+            <strong id="metric-journey-state">—</strong>
+            <span id="metric-margin">—</span>
+          </div>
+        </div>
+
+        <div class="details-grid">
+          <div class="panel">
+            <div class="eyebrow">TRAIN TIMING PREDICTIONS</div>
+            <h3>Incoming &amp; connecting legs</h3>
+            <div id="predictions-panel"></div>
+          </div>
+
+          <div class="panel">
+            <div class="eyebrow">STATION TRANSFER BREAKDOWN</div>
+            <h3>Interchange movement</h3>
+            <div id="transfer-panel"></div>
+          </div>
+        </div>
+
+        <div class="panel recovery-panel">
+          <div class="panel-header compact">
+            <div>
+              <div class="eyebrow">RECOVERY OPTIONS</div>
+              <h3>Direct onward alternatives (when AT_RISK)</h3>
+            </div>
+            <span id="recovery-badge" class="badge unknown">NOT TRIGGERED</span>
+          </div>
+          <div id="recovery-panel"></div>
+        </div>
+
+        <details class="raw-json">
+          <summary>View raw assessment payload (JSON)</summary>
+          <pre id="raw-json-pre"></pre>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <span>FOG MODE v2 · MULTI-STATION CONNECTION PLATFORM</span>
+      <span>ALL DEMO TIMETABLES &amp; LAYOUTS ARE SIMULATED UNLESS MARKED VERIFIED</span>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

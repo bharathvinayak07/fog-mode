@@ -1,0 +1,155 @@
+{
+  "station_code": "MAS",
+  "station_name": "Chennai Central",
+  "availability": "SIMULATED",
+  "data_notice": "Illustrative simulated MAS station graph for software testing; not an official station map or measured walking times.",
+  "zones": [
+    {
+      "zone_id": "ENTRANCE_MAIN",
+      "zone_type": "ENTRANCE",
+      "display_name": "Main Entrance (Wallajah Gate)",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "CONCOURSE",
+      "zone_type": "CONCOURSE",
+      "display_name": "Main concourse",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "PLATFORM_1",
+      "zone_type": "PLATFORM",
+      "display_name": "Platform 1",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "FOOTBRIDGE_A",
+      "zone_type": "FOOTBRIDGE",
+      "display_name": "Footbridge A",
+      "accessible": true,
+      "floor_level": "UPPER",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "LIFT_CONCOURSE",
+      "zone_type": "LIFT",
+      "display_name": "Concourse Lift",
+      "accessible": true,
+      "floor_level": "ALL",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "FOOTBRIDGE_B",
+      "zone_type": "FOOTBRIDGE",
+      "display_name": "Footbridge B",
+      "accessible": true,
+      "floor_level": "UPPER",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "PLATFORM_5",
+      "zone_type": "PLATFORM",
+      "display_name": "Platform 5",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    },
+    {
+      "zone_id": "EXIT_NORTH",
+      "zone_type": "EXIT",
+      "display_name": "North Exit",
+      "accessible": true,
+      "floor_level": "GROUND",
+      "availability": "SIMULATED"
+    }
+  ],
+  "connections": [
+    {
+      "from_zone": "ENTRANCE_MAIN",
+      "to_zone": "CONCOURSE",
+      "minutes": 2.0,
+      "bidirectional": true,
+      "route_type": "WALKWAY",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "CONCOURSE",
+      "to_zone": "EXIT_NORTH",
+      "minutes": 2.5,
+      "bidirectional": true,
+      "route_type": "WALKWAY",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "PLATFORM_1",
+      "to_zone": "FOOTBRIDGE_A",
+      "minutes": 3.0,
+      "bidirectional": true,
+      "route_type": "STAIRS",
+      "step_free": false,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "FOOTBRIDGE_A",
+      "to_zone": "CONCOURSE",
+      "minutes": 2.0,
+      "bidirectional": true,
+      "route_type": "STAIRS",
+      "step_free": false,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "CONCOURSE",
+      "to_zone": "LIFT_CONCOURSE",
+      "minutes": 1.5,
+      "bidirectional": true,
+      "route_type": "WALKWAY",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "LIFT_CONCOURSE",
+      "to_zone": "FOOTBRIDGE_B",
+      "minutes": 3.5,
+      "bidirectional": true,
+      "route_type": "LIFT",
+      "step_free": true,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "CONCOURSE",
+      "to_zone": "FOOTBRIDGE_B",
+      "minutes": 2.0,
+      "bidirectional": true,
+      "route_type": "STAIRS",
+      "step_free": false,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "FOOTBRIDGE_B",
+      "to_zone": "PLATFORM_5",
+      "minutes": 3.0,
+      "bidirectional": true,
+      "route_type": "STAIRS",
+      "step_free": false,
+      "availability": "SIMULATED"
+    },
+    {
+      "from_zone": "FOOTBRIDGE_A",
+      "to_zone": "FOOTBRIDGE_B",
+      "minutes": 5.0,
+      "bidirectional": true,
+      "route_type": "FOOTBRIDGE",
+      "step_free": true,
+      "availability": "SIMULATED"
+    }
+  ]
+}
