@@ -5,6 +5,23 @@ Fog Mode v2 is a station-independent Indian railway two-leg connection monitorin
 > **Data Integrity Notice:** All bundled timetables and station graphs (`MAS`, `BZA`) are explicitly labelled `SIMULATED` demonstration fixtures. Registered stations without a layout (`VZM`) enter an explicit `UNKNOWN` state using a conservative fallback estimate. **No live railway feed, Google Maps platform crowd feed, or ticket booking authority is connected.**
 
 ---
+## Product Preview
+
+### Disruption detection and recovery
+
+![Fog Mode recovery assessment](assets/fog-mode-recovery.png)
+
+### Normal journey monitoring
+
+![Fog Mode normal assessment](assets/fog-mode-normal.png)
+
+### Dashboard
+
+![Fog Mode dashboard](assets/dashboard.png)
+
+### Data Integrity Contract
+
+![Fog Mode data integrity](assets/fog-mode-data-integrity.png)
 
 ## Architecture Overview
 
